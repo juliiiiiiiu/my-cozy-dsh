@@ -1,7 +1,9 @@
 import { STAR_FALLBACK, starTheme } from './github-star.js';
+import { registerUpdates } from './updates.js';
 
 export function apply(ctx) {
   ctx.inject(['connection'], scope => {
+    scope.effect(() => registerUpdates(ctx, scope.connection.fetch));
     scope.effect(() => scope.connection.fetch.register({
       path: '/api/my-cozy-dsh/star',
       methods: ['POST'],

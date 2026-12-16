@@ -95,6 +95,34 @@
   appearance:none; width:16px; height:16px; background:var(--room-paper); border:1.5px solid var(--room-green); border-radius:50%;
 }
 .room-scroll input[type=range]+label { margin-top:8px; }
+.dsh-light-trigger[data-update]::after {
+  content:''; position:absolute; right:1px; top:1px; width:7px; height:7px;
+  border-radius:50%; background:var(--room-green); border:2px solid var(--room-paper); pointer-events:none;
+}
+.room-updates { border-top:1px solid var(--room-line); margin-top:10px; padding-top:10px; }
+.room-updates :is(label,div) { display:flex; align-items:center; justify-content:space-between; gap:4px 10px; }
+.room-updates label { min-height:30px; cursor:pointer; }
+.room-updates strong { font-size:.9375rem; font-weight:600; }
+.room-updates input { flex:none; }
+.room-updates div { flex-wrap:wrap; }
+.room-updates :is(small,p,button,a) { font:inherit; font-size:.8125rem; }
+.room-updates p { margin:3px 0 6px; }
+.room-updates p:empty,.room-updates [hidden] { display:none !important; }
+.room-updates :is(button,a) { color:var(--room-green); font-weight:600; cursor:pointer; min-height:30px; padding:5px 0; border:0; background:none; }
+.room-updates .cozy-open { padding:6px 12px; border-radius:8px; background:var(--room-selected); }
+.room-updates :is(button,a):hover { text-decoration:underline; }
+.room-updates [aria-disabled=true] { cursor:progress; }
+.room-updates :focus-visible { outline:2px solid var(--room-green); outline-offset:2px; }
+.dsh-local-star-preview[data-update] { overflow-wrap:anywhere; }
+.dsh-local-star-preview:not([data-strip]) .cozy-version { display:none; }
+.dsh-local-star-preview[data-update][data-strip] {
+  display:flex; align-items:center; gap:6px; width:max-content; padding:2px 4px 2px 10px;
+  white-space:nowrap; font-size:.8125rem; line-height:1.3; color:#333824;
+}
+.dsh-local-star-preview[data-strip] :is(.dsh-star-avatar,.dsh-star-title,.dsh-star-copy) { display:none; }
+.dsh-local-star-preview[data-strip]::after { bottom:calc(50% - 4px); left:auto; right:-5px; transform:rotate(-45deg); }
+.dsh-local-star-preview[data-strip] .dsh-star-close { position:static; order:2; width:30px; height:30px; }
+.dsh-local-star-preview[data-strip] .dsh-star-action { min-height:30px; padding:0 7px; font-size:inherit; }
 /* Relative to the panel's available text measure, not the window width. */
 @container (max-width:15rem) {
   .room-scroll .dsh-light-modes { flex-direction:column; }

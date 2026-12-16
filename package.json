@@ -1,6 +1,6 @@
 {
   "name": "my-cozy-dsh",
-  "version": "1.0.13",
+  "version": "1.0.14",
   "license": "MIT",
   "type": "module",
   "description": "Desk Scene skin for the DeepSeek Harness desktop window: client-side CSS and decorations.",
@@ -28,6 +28,7 @@
   },
   "files": [
     "index.js",
+    "updates.js",
     "github-star.js",
     "github-proxy.js",
     "client.js",

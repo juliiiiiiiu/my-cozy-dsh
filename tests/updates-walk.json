@@ -1,0 +1,24 @@
+{
+  "scope":"flow", "widths":[390,1120,1584], "build":"My Cozy DSH 1.0.14 · isolated release responses",
+  "journeys":[
+    {"id":"reminder","title":"桌面便签、关闭与版本入口","ready":"aside[data-update]:not([hidden])","steps":[
+      {"id":"dismiss","action":"press","selector":"aside[data-update] .dsh-star-close","value":"Escape","expect":[{"selector":"aside[data-update]","state":"hidden"},{"selector":".dsh-light-trigger[data-update]","state":"focused"}]},
+      {"id":"open","action":"click","selector":".dsh-light-trigger","expect":[{"selector":".room-updates [role=status]","state":"text","value":"1.1.0"}]},
+      {"id":"details","action":"click","selector":".cozy-open","expect":[{"selector":"body[data-opened=my-cozy-dsh]","state":"visible"},{"selector":".dsh-light-panel","state":"hidden"}]},
+      {"id":"reload","action":"reload","expect":[{"selector":".dsh-light-trigger[data-update]","state":"visible"},{"selector":"aside[data-update]","state":"hidden"}]}
+    ]},
+    {"id":"offline","title":"离线静默、手动重试、关闭与恢复提醒","entry":"?offline","steps":[
+      {"id":"settings","action":"click","selector":".dsh-light-trigger","expect":[{"selector":".room-updates input","state":"checked"},{"selector":".room-updates [role=status]","state":"hidden"}]},
+      {"id":"failure","action":"click","selector":".cozy-check","expect":[{"selector":".room-updates [role=status]","state":"text","value":"检查失败"}]},
+      {"id":"retry","action":"click","selector":".cozy-check","expect":[{"selector":".room-updates [role=status]","state":"text","value":"已是最新版本"}]},
+      {"id":"disable","action":"click","selector":".room-updates input","expect":[{"selector":".room-updates input:not(:checked)","state":"visible"}]},
+      {"id":"reload","action":"reload","expect":[{"selector":".dsh-light-panel","state":"hidden"}]},
+      {"id":"verify","action":"click","selector":".dsh-light-trigger","expect":[{"selector":".room-updates input:not(:checked)","state":"visible"}]},
+      {"id":"enable","action":"click","selector":".room-updates input","expect":[{"selector":".room-updates input","state":"checked"}]}
+    ]},
+    {"id":"git","title":"Git 版进入插件列表","entry":"?git","ready":"aside[data-update]:not([hidden])","steps":[
+      {"id":"guide","action":"click","selector":"aside[data-update] .dsh-star-action","expect":[{"selector":".room-updates a","state":"visible"},{"selector":".cozy-open","state":"focused"}]},
+      {"id":"list","action":"click","selector":".cozy-open","expect":[{"selector":"body[data-opened=plugins]","state":"visible"},{"selector":"aside[data-update]","state":"hidden"}]}
+    ]}
+  ]
+}

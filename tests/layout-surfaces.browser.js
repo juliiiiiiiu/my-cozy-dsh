@@ -210,8 +210,9 @@ test('contract: desktop art passes a pointer to a lower host target; actual cont
     assert.equal(await p.locator('.room-scenes input:checked').evaluate(el => el === document.activeElement), true);
     await p.keyboard.press('Tab');
   }
-  assert.equal(await p.getByRole('switch').evaluate(el => el === document.activeElement), true);
-  await p.keyboard.press('Space'); assert.equal(await p.getByRole('switch').isChecked(), false);
+  const light = p.locator('.dsh-light-heading').getByRole('switch');
+  assert.equal(await light.evaluate(el => el === document.activeElement), true);
+  await p.keyboard.press('Space'); assert.equal(await light.isChecked(), false);
   await p.locator('#dsh-light-transparency').focus(); await p.keyboard.press('ArrowRight');
   assert.equal(await p.locator('#dsh-light-transparency').inputValue(), '5');
   await p.keyboard.press('Escape'); assert.equal(await p.locator('.dsh-light-trigger').getAttribute('aria-expanded'), 'false');
@@ -264,8 +265,9 @@ for (const [width, height] of panelSizes) for (const fontPercent of [100, 200]) 
     else if (width === 481) near(Math.min(Math.abs(box.x - button.x), Math.abs(box.x + box.width - button.x - button.width)), 0, 1,
       'outside the candidate breakpoint the panel returns to its trigger edge');
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'open panel must not widen document');
-    if (room) await p.getByRole('switch').scrollIntoViewIfNeeded();
-    await clickAt(p, p.getByRole('switch')); assert.equal(await p.getByRole('switch').isChecked(), false);
+    const light = p.locator('.dsh-light-heading').getByRole('switch');
+    if (room) await light.scrollIntoViewIfNeeded();
+    await clickAt(p, light); assert.equal(await light.isChecked(), false);
     if (room) await p.locator('#dsh-light-transparency').scrollIntoViewIfNeeded();
     await hit(p.locator('#dsh-light-transparency'));
     await p.keyboard.press('Escape'); assert.equal(await p.locator('.dsh-light-panel').isVisible(), false);

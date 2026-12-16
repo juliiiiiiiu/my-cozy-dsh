@@ -14,11 +14,23 @@ Transform your DSH workspace into a cozy, illustrated room with warm colors, a g
 
 ![My Cozy DSH theme preview, static](cover.png)
 
+## Update reminders · 更新提醒（1.0.14+）
+
+浅色模式下，点台灯旁的齿轮，在**房间设置**底部查看当前版本、手动检查更新，或关闭自动检查。新版便签只在有空位时显示，打字时让开。点 × 或按 Esc 可关闭；齿轮上的小点会保留到更新完成或关闭提醒。请先将旧版升级到 **1.0.14**，才能收到后续提醒。
+
+- **npm**：插件 → 已安装 → My Cozy DSH → 重新检查 → 更新。提醒可直接打开插件详情。
+- **Git 固定提交**：插件 → 发现 → 刷新对应索引 → My Cozy DSH → 更新。未配置「发现」时，可在自定义插件索引中添加 `https://github.com/juliiiiiiiu/my-cozy-dsh`。
+- **本地目录、压缩包、Git 标签或旧宿主**：从 [GitHub Releases](https://github.com/juliiiiiiiu/my-cozy-dsh/releases/latest) 获取新版，按原安装方式更新。
+
+**Privacy.** In light mode, Room settings → Automatic update alerts is on by default. Automatic checks run at most once per 24 hours per local cache; manual checks bypass that interval. Registry installs use DSH's configured registry lookup. Git and manual installs read the public release index on `raw.githubusercontent.com`. The check sends no chats, drafts or workspace data, makes no AI calls and never installs anything. Each new version gets at most one note per browser storage, with a dot on the gear if space is tight. The setting and reminder history are local; clearing site data resets them.
+
+**隐私说明。** 默认开启，自动检查在同一本地缓存内每 24 小时最多一次，手动检查不受此限。npm 版通过 DSH 查询注册表，其他来源只读取 GitHub 公开版本索引。不发送聊天、草稿或工作区信息，不调用 AI，不自动安装。每个新版在同一浏览器存储中最多提醒一次，清除站点数据会重置偏好及记录。
+
 ## Installation
 
 - **DSH Market:** find **My Cozy DSH**, then install or check for updates.
-- **Plugin manager:** add `github:juliiiiiiiu/my-cozy-dsh#v1.0.13`, or use `my-cozy-dsh@1.0.13` once the version is available on npm.
-- **Manual install:** download `my-cozy-dsh-1.0.13.tgz` from the [GitHub Release](https://github.com/juliiiiiiiu/my-cozy-dsh/releases/tag/v1.0.13), extract it, and add the extracted package directory as a local bundle.
+- **Plugin manager:** use `my-cozy-dsh@1.0.14` once published to npm. Prefer npm over a Git tag for native updates.
+- **Manual install:** download `my-cozy-dsh-1.0.14.tgz` from the [GitHub Release](https://github.com/juliiiiiiiu/my-cozy-dsh/releases/tag/v1.0.14), extract it, and add the extracted package directory as a local bundle.
 
 Restart DeepSeek Harness after replacing an installed version if the new controls do not appear. Market catalog labels and npm mirrors may take time to refresh.
 

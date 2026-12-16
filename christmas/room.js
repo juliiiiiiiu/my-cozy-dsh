@@ -40,6 +40,12 @@ export function roomSettings(doc, images, button, panel, tick, inSeason) {
     <input id="dsh-light-range" type="range" min="50" max="150" step="5">
     <label class="dsh-light-range-label" for="dsh-light-transparency"><span data-word="transparency"></span><output for="dsh-light-transparency"></output></label>
     <input id="dsh-light-transparency" type="range" min="0" max="100" step="5">
+    <div class="room-updates">
+      <label><strong></strong><input type="checkbox" role="switch"></label>
+      <div><small></small><button class="cozy-check" type="button"></button></div>
+      <p role="status"></p>
+      <div><button class="cozy-open" type="button" hidden></button><a target="_blank" rel="noopener noreferrer" hidden></a></div>
+    </div>
   </div>`;
   const radios = panel.querySelectorAll('input[name="cozy-room"]');
   const hint = panel.querySelector('#cozy-room-date');

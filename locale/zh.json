@@ -19,6 +19,24 @@
     "hide": "收起垂吊植物",
     "show": "显示垂吊植物"
   },
+  "updates": {
+    "toggle": "自动检查更新并提醒",
+    "compact": "新版",
+    "how": "更新方式",
+    "check": "检查更新",
+    "checking": "正在检查…",
+    "current": "当前版本",
+    "latest": "已是最新版本",
+    "error": "检查失败，请稍后重试",
+    "title": "小屋有新版本啦！",
+    "close": "关闭更新提醒",
+    "registry": "在插件详情里确认更新",
+    "git": "在「发现」中刷新并更新 My Cozy DSH。没有「发现」？请查看 GitHub 发布页。",
+    "manual": "前往 GitHub 查看新版和安装说明",
+    "open": "去更新",
+    "list": "打开插件页",
+    "release": "查看新版"
+  },
   "starInvite": {
     "title": "喜欢这个主题吗？",
     "copy": "喜欢的话，给我加颗星吧。",

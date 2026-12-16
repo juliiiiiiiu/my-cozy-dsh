@@ -19,6 +19,24 @@
     "hide": "Hide hanging plant",
     "show": "Show hanging plant"
   },
+  "updates": {
+    "toggle": "Automatic update alerts",
+    "compact": "New",
+    "how": "How to update",
+    "check": "Check for updates",
+    "checking": "Checking…",
+    "current": "Current version",
+    "latest": "Up to date",
+    "error": "Check failed. Try again later.",
+    "title": "A new room update!",
+    "close": "Dismiss update reminder",
+    "registry": "Confirm the update in plugin details.",
+    "git": "Refresh Discover and update My Cozy DSH. No Discover tab? See the GitHub release.",
+    "manual": "See the release and setup guide on GitHub.",
+    "open": "View update",
+    "list": "Open Plugins",
+    "release": "View release"
+  },
   "starInvite": {
     "title": "Like this theme?",
     "copy": "Give it a star if you do.",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.14
+
+- 新增中英文更新便签、齿轮提示点及房间设置里的版本、检查更新和自动提醒开关。聊天中便签只用输入框上方的空位，输入、空间不足或任务卡出现时让开。更新优先于加星邀请。
+- npm 版打开原生插件详情。固定提交安装的 Git 版提供索引更新说明、插件列表及备用发布页。手动版可前往 GitHub。后台失败不打扰，手动可重试。只检查、不自动安装，不使用 AI。
+- Added bilingual, dismissible update notes, a gear indicator and version controls in Room settings. Daily checks use DSH's registry for npm or the project's public Git index otherwise. Checks run without AI or automatic installation. Manual checks remain available when automatic alerts are off.
+
 ## 1.0.13
 
 - 修复加星便签挡住聊天右侧宽度手柄的问题；输入卡与消息继续由宿主同步调宽。保留在后台的会话不再干扰任务卡、猫咪及可见输入卡的布局监听。

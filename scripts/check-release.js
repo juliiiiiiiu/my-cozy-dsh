@@ -32,7 +32,7 @@ const client = read('client.js');
 node('scripts/build.js','--check');
 node('scripts/build.js');
 assert.ok(client.equals(read('client.js')), 'rebuild changed committed client');
-const paths = ['index.js','client.js','github-star.js','github-proxy.js','cordis.patch.yml',
+const paths = ['index.js','client.js','updates.js','github-star.js','github-proxy.js','cordis.patch.yml',
   'locale/zh.json','locale/en.json','icon.svg','README.md','CHANGELOG.md','LICENSE','package.json'];
 // Pack before linking any test dependency. Leave the verified archive outside
 // both the repository and the preview; a failed test never produces a release.
@@ -51,6 +51,9 @@ node('scripts/check-layout.js',...process.argv.slice(2));
 const home = join(out,'home.html'), chat = join(out,'chat.html');
 node('tests/snow-home.fixture.js',home);
 node('christmas/preview.mjs','client.js',chat);
+const updates = join(out,'updates.html');
+node('tests/updates.fixture.js',chat,updates);
+node('tests/updates.browser.js',updates);
 node('christmas/header-check.mjs',home);
 node('christmas/room-check.mjs',home,chat);
 node('tests/snow-home.browser.js',home);

@@ -5,6 +5,7 @@ import { Script } from 'node:vm';
 import { winterHome } from '../snow-home/scene.js';
 import { winterMotion } from '../snow-home/motion.js';
 import { holidayToday, roomSettings } from '../christmas/room.js';
+import { updateNotices } from '../christmas/updates-ui.js';
 import { snowGlobe } from '../christmas/globe.js';
 import { classicHome, greetings } from '../christmas/classic/build.mjs';
 
@@ -45,6 +46,7 @@ update('CSS',css=>{
 for (const [name, code] of Object.entries({
   'snow-home': `${winterMotion}\n${winterHome}`,
   room: `${holidayToday}\n${roomSettings}`,
+  updates: `const currentVersion = ${JSON.stringify(JSON.parse(read('../package.json')).version)};\nconst updateCopy = ${JSON.stringify(Object.fromEntries(['zh','en'].map(lang=>[lang,JSON.parse(read(`../locale/${lang}.json`)).updates])))};\n${updateNotices}`,
   globe: snowGlobe,
   classic: `var classicGreeting = ${JSON.stringify(greetings)};\n${classicHome}`
 })) client=section(client,`  /* ${name}:start */`,`  /* ${name}:end */`,`\n${code}\n`);

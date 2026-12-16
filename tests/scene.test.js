@@ -41,15 +41,17 @@ function loadClient(dom, requestStar) {
   return () => cleanup();
 }
 
-test('version is 1.0.13 and vine and star copy match the locale files', () => {
+test('version, updates, vine and star copy match the package and locale files', () => {
   const pkg = JSON.parse(read('package.json'));
   const lock = JSON.parse(read('package-lock.json'));
-  assert.equal(pkg.version, '1.0.13');
+  assert.equal(pkg.version, '1.0.14');
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[''].version, pkg.version);
   const en = JSON.parse(read('locale/en.json'));
   const zh = JSON.parse(read('locale/zh.json'));
   const src = read('client.js');
+  assert.ok(src.includes(`const currentVersion = "${pkg.version}";`));
+  assert.deepEqual(JSON.parse(src.match(/const updateCopy = (.*);/)[1]), {zh:zh.updates,en:en.updates});
   const vine = JSON.parse(src.match(/const VINE_LOCALE = (\{.*?\});/)[1]);
   assert.deepEqual(vine.en, en.vine);
   assert.deepEqual(vine.zh, zh.vine);
