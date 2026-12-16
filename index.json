@@ -12,6 +12,15 @@
       "repository": { "url": "https://github.com/juliiiiiiiu/my-cozy-dsh" },
       "versions": [
         {
+          "version": "1.0.13",
+          "publishTimestamp": 1797415586,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/juliiiiiiiu/my-cozy-dsh.git",
+            "commit": "f47aa09904da2d3f0886f48a6a2dad72d947863f"
+          }
+        },
+        {
           "version": "1.0.8",
           "publishTimestamp": 1794811320,
           "source": {
