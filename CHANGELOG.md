@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.13
+
+- 修复加星便签挡住聊天右侧宽度手柄的问题；输入卡与消息继续由宿主同步调宽。保留在后台的会话不再干扰任务卡、猫咪及可见输入卡的布局监听。
+- 窄窗与大字号下，齿轮和灯为标题让位，灯光颜色选项按空间换行。窗口缩短时，正在用键盘操作的滑杆保持可见。暂停后启用减少动态效果仍可点按静态互动。
+- The star note no longer covers the right width handle. Inactive chats no longer misdirect the cat or resize observer. Improved large text, keyboard focus after resizing, and static interactions while motion is reduced.
+- 新会话和已有会话共用台灯旁的房间设置小齿轮，经典版、圣诞限定和自动跟随节日随主包一起提供。切换场景保留草稿和灯光偏好。圣诞版包含雪夜首页与会话中的互动水晶球。
+- The gear beside the lamp opens Room settings in new and existing conversations. Classic, Christmas and Follow holidays ship together, with a snowy home and interactive snow globe. Changing scenes preserves drafts and lighting preferences.
+- 兼容 DSH 0.3.0-rc.1 的右栏：右面板宽度改读宿主在新版放在面板自身的 `--dsh-sidebar-right-panel-width`，旧宿主仍回退到 `--dsh-sidebar-width`。0.3 把这个变量改成收起态的位移量，打开时没有值，旧规则于是把面板压成约 30px 的一条边，中栏一直空着。
+- 右侧检查器（0.3 的 dockkit 面板）收进同一套纸卡片语言：页签做成胶囊、激活页签用青苔纸片配墨字，三个窗格控件与新建页签按钮改成软绿圆钮，页签条下收一条细墨线；Start 指南的入口卡描墨线、悬停轻抬；files 的行、搜索框与路径行，browser 的地址栏与页面框，document 的纸面与状态行一并统一。终端画布保留 DSH 自己的配色。
+- 只改观感，不动几何：页签条高度、窗格分栏、拖动手柄、轨道宽度仍由宿主决定；深色模式全部交还 DSH 自己的令牌。
+- The push panel takes its width from the host's per-panel `--dsh-sidebar-right-panel-width` on DSH 0.3.0-rc.1, falling back to `--dsh-sidebar-width` on older shells; 0.3 reuses the old variable as the closed-state slide offset, so the previous rule collapsed the open panel to a ~30px edge.
+- The right inspector joins the paper-card language: pill tabs with a mossy active chip, soft green chrome and add-tab buttons, one hairline under the tab strip; guide entry cards get an ink stroke and a 1px hover lift; files rows, search field and path line, the browser address pill and frame, and the document paper surface are unified. The terminal canvas keeps DSH's own palette.
+- Appearance only: strip height, pane splits, drag handles and track width remain the host's; dark mode returns every token to DSH.
+
 ## 1.0.12
 
 - 安装或更新后，首次打开并满足展示条件就出现加星便签，不再等 48 小时；旧版的关闭记录不再生效。

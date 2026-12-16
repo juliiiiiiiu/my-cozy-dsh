@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline layout contracts — not the Harness app</title>
+<style>
+  /* Synthetic HOST, not a copy of either DSH's layout algorithm or the skin.
+     Percentages are distinguishable test signals. Nothing here styles a .dsh-* node. */
+  :root { --dsh-chat-content-width: var(--dsh-chat-user-width, 72%); }
+  * { box-sizing: border-box; }
+  html, body, #root, ._frame_fixture { margin: 0; height: 100%; }
+  body { --dsw-alias-bg-base: #e1edf8; --dsw-alias-label-primary: #172c41; --host-sticky: #cddbeb;
+    font: 1rem/1.4 system-ui, sans-serif; color: var(--dsw-alias-label-primary); }
+  body[data-ds-dark-theme] { --dsw-alias-bg-base: #29394b; --dsw-alias-label-primary: #eef3f8; --host-sticky: #354658; }
+  button, input { font: inherit; }
+  ._frame_fixture { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  ._centerCol_fixture, ._mainPanel_fixture, ._body_fixture, .port { min-width: 0; min-height: 0; }
+  ._mainPanel_fixture { height: 100%; display: flex; flex-direction: column; }
+  header { flex: none; display: flex; align-items: center; height: 52px; }
+  ._body_fixture { flex: 1; display: flex; flex-direction: column; }
+  .port { flex: 1; overflow: auto; }
+  /* Enough real scroll travel to pin the bar even on the widest viewport. */
+  .port::after { content: ''; display: block; height: 100%; }
+  .pinned { position: sticky; top: 0; z-index: 3; background-color: var(--host-sticky); }
+  .contents { display: contents; }
+  .stationary { position: static; }
+  .column { width: var(--dsh-chat-content-width); margin-inline: auto; }
+  .sample { overflow-wrap: anywhere; margin: 0 0 .5em; }
+  .seat { flex: none; padding-block: 4px; }
+  .card { padding: 4px; }
+  .editor { width: 100%; min-width: 0; }
+  .host-surface { background-color: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); }
+  .scrim { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background-color: rgb(12 21 30 / 45%); }
+  .sheet { width: 84%; max-width: 30rem; max-height: 90%; overflow: auto; padding: .5em; overflow-wrap: anywhere; }
+  .sheet-input { display: block; width: 100%; }
+  .width-input { width: 112px; }
+</style>
+<div id="root"><div class="_frame_fixture"><div class="_centerCol_fixture"><main class="_mainPanel_fixture">
+  <header data-window-drag="true"><span id="shell-surface" class="host-surface">Desk</span></header>
+  <div class="_body_fixture" data-conversation-content data-content-phase="active">
+    <div class="port" id="port" data-conversation-scroll>
+      <div class="contents" id="wrapper"><div class="pinned" id="pin" data-plugin-bar data-natural>
+        <div role="tablist" aria-label="View"><button type="button" role="tab" aria-selected="true" id="tab">Chat / 会话</button></div>
+      </div></div>
+      <div id="static-row" class="stationary"><button data-chip type="button">All</button></div>
+      <article id="flow" class="column" data-chat-flow><div data-chat-flow-kind="assistant-step">
+        <p lang="en" id="en" class="sample"></p><p lang="zh" id="zh" class="sample"></p>
+      </div></article>
+    </div>
+    <div class="seat" id="seat" data-composer-seat><div class="column card" id="composer" data-composer-card>
+      <input id="draft" class="editor" aria-label="Message" autocomplete="off">
+    </div></div>
+  </div>
+</main></div></div></div>
+<script>
+  // The range is only a source of host-owned values; it does NOT emulate the DSH
+  // splitter, its drag math, breakpoints, storage encoding or React lifecycle.
+  const id = name => document.getElementById(name);
+  const widthKey = 'dsh.conversation.contentWidth';
+  const root = document.documentElement;
+  id('en').textContent = ('An offline review includes a long identifier: ' + 'UnbrokenIdentifier'.repeat(6) + '. ').repeat(4);
+  id('zh').textContent = '离线对照测试检查长中文句子换行，不应横向溢出或将输入区挤出视口。'.repeat(16);
+  let taps = 0;
+  id('tab').addEventListener('click', () => taps++);
+
+  window.layoutFixture = {
+    configure({ fontPercent = 100, dark = false } = {}) {
+      root.style.fontSize = fontPercent + '%';
+      document.body.toggleAttribute('data-ds-dark-theme', dark);
+    },
+    widthInput() {
+      const input = document.createElement('input');
+      input.type = 'range'; input.id = 'width-input'; input.className = 'width-input';
+      input.min = '50'; input.max = '90'; input.step = '1'; input.setAttribute('aria-label', 'Host width signal');
+      const saved = localStorage.getItem(widthKey);
+      input.value = saved ?? '72';
+      if (saved !== null) root.style.setProperty('--dsh-chat-user-width', saved + '%');
+      input.addEventListener('input', () => {
+        root.style.setProperty('--dsh-chat-user-width', input.value + '%');
+        localStorage.setItem(widthKey, input.value);
+      });
+      document.querySelector('header').append(input);
+    },
+    layer(kind) {
+      document.querySelector('.scrim')?.remove();
+      if (!kind) return;
+      const overlay = document.createElement('div');
+      overlay.className = 'scrim' + (kind === 'remote' ? ' dshRemoteBackdrop' : '');
+      const sheet = document.createElement('section');
+      sheet.className = 'sheet host-surface';
+      // Remote must work WITHOUT a role=dialog ancestor, not merely match the other selector.
+      if (kind === 'modal') { sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); }
+      sheet.setAttribute('aria-label', kind);
+      sheet.innerHTML = '<span class="host-surface">Settings / 远程设置</span><input class="sheet-input" aria-label="Sheet input"><button type="button">Close</button>';
+      sheet.querySelector('button').addEventListener('click', () => overlay.remove());
+      overlay.append(sheet); document.body.append(overlay);
+    },
+    metrics() {
+      const box = el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height, right: r.right, bottom: r.bottom }; };
+      const sized = el => ({ box: box(el), available: el.parentElement.clientWidth,
+        content: getComputedStyle(el).getPropertyValue('--dsh-chat-content-width').trim(),
+        user: getComputedStyle(el).getPropertyValue('--dsh-chat-user-width').trim() });
+      const sample = name => {
+        const node = id(name), range = document.createRange(); range.selectNodeContents(node);
+        const lines = Array.from(range.getClientRects());
+        return { lines: lines.length, font: getComputedStyle(node).fontSize, box: box(node),
+          minX: Math.min(...lines.map(r => r.left)), maxX: Math.max(...lines.map(r => r.right)) };
+      };
+      return { width: innerWidth, height: innerHeight, rootFont: getComputedStyle(root).fontSize,
+        pageWidth: root.scrollWidth, portWidth: id('port').clientWidth, portScrollWidth: id('port').scrollWidth,
+        port: box(id('port')), draft: box(id('draft')), en: sample('en'), zh: sample('zh'),
+        flow: sized(id('flow')), composer: sized(id('composer')),
+        stored: localStorage.getItem(widthKey), input: id('width-input')?.value ?? null };
+    },
+    taps: () => taps,
+  };
+</script>
+</html>

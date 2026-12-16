@@ -1,0 +1,112 @@
+/* The desk's outline and paper are shared with the host, but the panel must
+   be opaque and above the pet and frame layers, even in a short window. */
+.dsh-light-ui {
+  --room-ink:var(--dsk-text-primary,#333824);
+  --room-green:var(--dsk-border-frame,#475e29);
+  --room-paper:#fff9e9;
+  --room-selected:#ebedc9;
+  --room-line:#909569;
+  z-index:48; -webkit-app-region:no-drag; app-region:no-drag;
+}
+/* A single paper button in both headers. The transparent rim adds hit area
+   without changing the size of the visible disc or moving the popover tip. */
+.dsh-deco-stage[data-lamp-crowded] :is(.dsh-deco-lamp,.dsh-lamp-flow) { visibility:hidden !important; }
+.dsh-light-ui .dsh-light-trigger {
+  appearance:none; position:relative; display:grid; place-items:center;
+  box-sizing:border-box; width:32px; height:32px; padding:0; margin:0;
+  background:transparent; border:0; color:var(--dsk-btn-secondary-fg);
+  border-radius:6px; corner-shape:round; cursor:pointer;
+}
+.dsh-light-trigger::before {
+  content:''; position:absolute; inset:2px; border-radius:50%; corner-shape:round;
+  background:var(--room-paper); border:1px solid var(--room-line);
+  box-shadow:inset 0 -2px 0 var(--room-selected),var(--dsk-btn-secondary-shadow);
+  transition:background-color .15s ease-out, border-color .15s ease-out;
+}
+.room-gear { position:relative; pointer-events:none; transition:transform .18s cubic-bezier(.22,1,.36,1); }
+.room-gear circle { fill:var(--dsk-raw-cream); }
+.dsh-light-trigger:is(:hover,:focus-visible)::before { background:var(--dsk-btn-secondary-bg-hover); border-color:currentColor; }
+.dsh-light-trigger:hover .room-gear { transform:rotate(16deg); }
+.dsh-light-trigger:is(:active,[aria-expanded=true])::before {
+  background:var(--room-green); border-color:var(--room-green); box-shadow:inset 0 1px 2px var(--room-ink);
+}
+.dsh-light-trigger:is(:active,[aria-expanded=true]) .room-gear { color:var(--room-paper); transform:rotate(45deg); }
+.dsh-light-ui .dsh-light-trigger:focus-visible { outline:2px solid var(--room-green); outline-offset:0; }
+@media(prefers-reduced-motion:reduce) {
+  .dsh-light-trigger::before,.dsh-light-trigger .room-gear { transition:none; transform:none !important; }
+}
+.dsh-light-ui .dsh-light-panel {
+  position:fixed; width:348px; padding:0; background:var(--room-paper); border-color:var(--room-green);
+  font-size:.875rem; line-height:1.4; color:var(--room-ink); overflow-wrap:anywhere;
+}
+.dsh-light-panel::before {
+  content:''; position:absolute; left:clamp(18px,var(--tip),100% - 18px); top:-1px;
+  width:12px; height:12px; background:var(--room-paper); border:solid var(--room-green);
+  border-width:1px 0 0 1px; transform:translate(-50%,-50%) rotate(45deg); pointer-events:none;
+}
+.room-scroll { container-type:inline-size; max-height:var(--available); overflow:auto; overscroll-behavior:contain; padding:15px 16px 10px; box-sizing:border-box; }
+.room-scroll * { box-sizing:border-box; }
+.room-scroll fieldset { margin:0; }
+.room-scroll .room-scenes { padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid var(--room-line); }
+.room-scenes legend, .room-scroll .dsh-light-heading strong { font-size:1.0625rem; font-weight:650; }
+.room-choice {
+  display:grid; align-items:center; grid-template-columns:56px minmax(0,1fr) 20px;
+  gap:12px; padding:3px 12px 3px 9px; margin:0 -4px; border-radius:9px; cursor:pointer;
+}
+.room-choice img { width:100%; height:auto; }
+.room-choice strong { font-weight:600; font-size:.9375rem; }
+.room-choice small { display:block; margin-top:2px; font-size:.78125rem; color:#46512e; }
+.room-choice:hover { background:#f3efd7; }
+.room-choice:has(:checked) { background:var(--room-selected); }
+.room-choice input, .room-scroll [role=switch] {
+  appearance:none; cursor:pointer; margin:0; border:1.5px solid var(--room-green); border-radius:99px;
+  width:18px; height:18px; background:var(--room-paper); corner-shape:round;
+}
+.room-choice input:checked { border-width:5px; }
+.room-scroll .dsh-light-heading { cursor:pointer; min-height:26px; }
+.room-scroll [role=switch] { width:40px; height:22px; background:#726f5d; border:0; padding:3px; }
+.room-scroll [role=switch]::before { content:''; display:block; border-radius:100%; width:16px; height:16px; background:white; }
+.room-scroll [role=switch]:checked { background:var(--room-green); }
+.room-scroll [role=switch]:checked::before { transform:translateX(18px); }
+.room-scroll .room-color { margin:10px 0 14px; }
+.room-color legend { position:absolute; clip-path:inset(100%); width:1px; height:1px; overflow:hidden; }
+.room-scroll .dsh-light-modes { gap:0; border:1px solid var(--room-line); border-radius:9px; }
+.room-scroll .dsh-light-modes label { position:relative; }
+.room-scroll .dsh-light-modes input { inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.room-scroll .dsh-light-modes span {
+  display:flex; gap:6px; align-items:center; justify-content:center; height:100%; padding:6px 3px;
+  border:0; border-radius:8px; background:transparent;
+}
+.room-scroll .dsh-light-modes label:hover span { background:#f3efd7; }
+.room-scroll .dsh-light-modes span::before {
+  content:''; width:13px; height:13px; flex:none; border-radius:50%; box-shadow:inset 0 0 0 1px #68633b88; background:white;
+}
+.room-scroll [value=warm]+span::before { background:#ffbf45; }
+.room-scroll [value=rainbow]+span::before { background:conic-gradient(#f9a29e,#ffe879,#adeda0,#b3e4ff,#d2b1fa,#f9a29e); }
+.room-scroll .dsh-light-modes input:checked+span { background:var(--room-selected); box-shadow:0 0 0 1px var(--room-green); font-weight:600; }
+.room-scroll .dsh-light-modes [value=warm]:checked+span { background:#ffeaad; }
+.room-scroll .dsh-light-range-label { font-size:.875rem; cursor:pointer; }
+.room-scroll output { font:inherit; font-variant-numeric:tabular-nums; }
+.room-scroll input[type=range] {
+  appearance:none; height:24px; margin:0; padding:0; cursor:pointer;
+  background:linear-gradient(to right,var(--room-green) var(--fill),#d5ccb0 var(--fill)) center/100% 5px no-repeat;
+}
+.room-scroll input[type=range]::-webkit-slider-thumb {
+  appearance:none; width:16px; height:16px; background:var(--room-paper); border:1.5px solid var(--room-green); border-radius:50%;
+}
+.room-scroll input[type=range]+label { margin-top:8px; }
+/* Relative to the panel's available text measure, not the window width. */
+@container (max-width:15rem) {
+  .room-scroll .dsh-light-modes { flex-direction:column; }
+  .room-scroll .dsh-light-modes label { flex:auto; }
+  .room-scroll .dsh-light-modes span { justify-content:flex-start; padding-inline:12px; gap:10px; }
+}
+@media(max-width:370px) {
+  .room-choice { grid-template-columns:44px minmax(0,1fr) 18px; gap:8px; padding:6px; }
+  .room-scroll { padding:12px; }
+}
+@media(forced-colors:active) {
+  .room-scroll input { appearance:auto !important; }
+  .room-scroll [role=switch]::before { display:none; }
+  .room-scroll .dsh-light-modes input:checked+span { outline:2px solid Highlight; }
+}

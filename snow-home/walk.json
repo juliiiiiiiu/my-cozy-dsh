@@ -1,0 +1,15 @@
+{
+  "scope":"flow", "build":"My Cozy DSH · A2", "widths":[390,1120,1440],
+  "journeys":[{"id":"guests", "title":"雪夜首页：各区点按，保留输入，暂停恢复及进入聊天", "steps":[
+    {"id":"window","action":"click","selector":"[data-snow-action=snow]","expect":[{"selector":"[data-snow-action=snow][data-playing]","state":"visible"}]},
+    {"id":"tree","action":"click","selector":"[data-snow-action=tree]","expect":[{"selector":"[data-snow-action=tree][data-playing]","state":"visible"}]},
+    {"id":"dog","action":"click","selector":"[data-snow-action=dog]","expect":[{"selector":"[data-snow-action=dog][data-playing]","state":"visible"}]},
+    {"id":"gift","action":"click","selector":"[data-snow-action=gift]","expect":[{"selector":"[data-snow-action=gift][data-playing]","state":"visible"}]},
+    {"id":"cat","action":"click","selector":"[data-snow-action=cat]","expect":[{"selector":"[data-snow-action=cat][data-playing]","state":"visible"}]},
+    {"id":"oven","action":"click","selector":"[data-snow-action=oven]","expect":[{"selector":"[data-snow-action=oven][data-playing]","state":"visible"}]},
+    {"id":"draft","action":"fill","selector":"#draft","value":"一盒姜饼","expect":[{"selector":"#draft","state":"value","value":"一盒姜饼"}]},
+    {"id":"pause","action":"click","selector":"[data-snow-action=pause]","expect":[{"selector":"[data-snow-action=pause][aria-pressed=true]","state":"visible"},{"selector":"[data-playing]","state":"hidden"}]},
+    {"id":"resume","action":"click","selector":"[data-snow-action=pause]","expect":[{"selector":"[data-snow-action=pause][aria-pressed=false]","state":"visible"},{"selector":"#draft","state":"value","value":"一盒姜饼"}]},
+    {"id":"chat","action":"click","selector":"#send","expect":[{"selector":"[data-content-phase=active]","state":"visible"},{"selector":"[data-snow-action]","state":"hidden"}]}
+  ]}]
+}

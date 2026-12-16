@@ -1,0 +1,73 @@
+/* The circular clip is outside the preserve-3d subtree. No 3D library, video,
+   per-frame texture updates or layout reads. Only the inside drum turns. */
+.cozy-globe { position:absolute; pointer-events:none; isolation:isolate; }
+body:not([data-dsh-pets="1"]) .cozy-globe,
+body:not([data-dsh-pets="1"]) .cozy-cabinet { display:none !important; }
+.cozy-globe button { appearance:none; position:absolute; margin:0; border:none; padding:0; background:none; border-radius:50%; cursor:pointer; line-height:1; pointer-events:auto; color:#394518; }
+.cozy-globe button:focus-visible { outline:2px solid #475e29; outline-offset:2px; }
+.cozy-shake, .cozy-glass, .cozy-orbit, .cozy-glint, .cozy-glass canvas {
+  position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;
+}
+.dsh-pets .cozy-globe :is(button,.cozy-shake-icon,.cozy-glass) { corner-shape:round !important; border-radius:50% !important; }
+.cozy-shake .cozy-glass {
+  /* A host squircle can change a 50% border radius. Clip the moving layers
+     together at the lens, never the outer button, its icons or focus ring. */
+  clip-path:circle(50% at 50% 50%); overflow:hidden; transform-origin:50% 82%;
+  background:#12376d;
+}
+.cozy-orbit { transform-style:preserve-3d; animation:cozy-revolve 64s infinite linear; }
+.cozy-orbit span {
+  position:absolute; top:0; left:calc(40.0544% - .55px); width:calc(19.8912% + 1.1px); height:100%;
+  background-repeat:no-repeat; background-size:800% 100%; backface-visibility:hidden;
+}
+@keyframes cozy-revolve { to { transform:rotateY(-1turn); } }
+.cozy-globe[data-rest="true"] .cozy-orbit { animation-play-state:paused; }
+.cozy-glint { background-size:cover; }
+.cozy-glass canvas { display:none; }
+.cozy-globe[data-snow] canvas { display:block; }
+.cozy-shake-icon, .cozy-globe .cozy-turn {
+  position:absolute; top:0; width:25px; height:25px; box-sizing:border-box;
+  color:#384823; background:#fff6d9; border:1px solid #64583788; border-radius:50%;
+  opacity:0; transition:opacity .13s ease-out; box-shadow:0 1px 3px #382b2445;
+}
+.cozy-shake-icon { right:0; padding:2px; pointer-events:none; }
+.cozy-globe .cozy-turn { left:0; pointer-events:none; }
+.cozy-turn svg { width:14px; height:14px; }
+.cozy-globe svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.cozy-globe .cozy-turn svg { stroke-width:2.7; }
+.cozy-globe:is(:hover,:focus-within) .cozy-turn { opacity:1; pointer-events:auto; }
+.cozy-globe:is(:hover,:focus-within) .cozy-shake-icon { opacity:1; pointer-events:auto; }
+.cozy-globe[data-small] :is(.cozy-turn,.cozy-shake-icon) { top:-17px; }
+.cozy-globe[data-small] .cozy-turn { left:-6px; }
+.cozy-globe[data-small] .cozy-shake-icon { right:0; }
+.cozy-globe[data-snow] .cozy-shake-icon { opacity:0; }
+.cozy-globe .cozy-turn:hover { background:#e9eebe; }
+@media (hover:none) { .cozy-globe .cozy-turn { opacity:1; pointer-events:auto; } }
+@media (prefers-reduced-motion:reduce) {
+  .cozy-orbit { animation:none; }
+  .cozy-globe .cozy-turn,.cozy-shake-icon { transition:none; }
+}
+.cozy-cabinet { position:absolute; pointer-events:none; }
+/* The cabinet's measured bounds are the furniture. The kitten looks out of
+   the gift on its left; leave room for the full print in the pocket budget. */
+.cozy-cabinet img { width:140%; height:100%; left:calc(-100% * 92 / 280); bottom:0; }
+body[data-cozy-scene="christmas"] { --cozy-wash:linear-gradient(#fff4d785,#fff4d785); }
+body[data-cozy-scene="christmas"] .dsh-pets .dsh-cathead-btn img { inset:auto 0 0; height:24px; object-position:center bottom; }
+body[data-cozy-scene="christmas"] .dsh-pets .dsh-cat-btn { pointer-events:none; }
+body[data-cozy-scene="christmas"] .dsh-pets .dsh-cat-btn::after { content:""; position:absolute; inset:0 0 34%; pointer-events:auto; }
+.dsh-deco-stage[data-winter] .dsh-deco-shelf { width:222px; height:77.7px; right:128px; }
+.dsh-deco-stage[data-winter] .dsh-deco-vine { width:127.65px; height:124.32px; right:100px; }
+.dsh-deco-stage[data-winter][data-medium] .dsh-deco-vine { width:66px; height:64px; right:85px; }
+.dsh-deco-stage[data-crowded] :is(.dsh-deco-shelf,.dsh-deco-vine,.dsh-vine-btn) { display:none !important; }
+.dsh-deco-stage[data-winter][data-tight] .dsh-deco-shelf { width:116px; height:40.6px; right:77px; }
+.dsh-deco-stage[data-winter][data-tight] .dsh-deco-vine { width:47px; height:46px; right:47px; }
+.dsh-deco-stage .dsh-vine-btn { background:#d3d8ac; color:#263419; }
+.dsh-deco-stage .dsh-vine-btn:hover { background:#c7ce99; }
+body:not([data-ds-dark-theme]) [data-dsh-sidebar] [class*="_sessionRow"][class*="_selected"] { --dsk-row-selected-bg:#bdc893; --dsw-alias-label-tertiary:#23301a !important; --dsk-text-tertiary:#23301a; }
+body:not([data-ds-dark-theme]) [data-composer-card] { --dsw-alias-label-tertiary:#514f38 !important; --dsk-text-tertiary:#514f38; }
+body:not([data-ds-dark-theme]) [data-dsh-sidebar] button[class*="_newSession"]:disabled { color:#a0a189 !important; cursor:not-allowed; }
+body[data-cozy-scene="christmas"] .dsh-lamp-flow { filter:opacity(.28); }
+/* A narrow window must not leave an invisible vine button or an off-screen
+   popover. Respect the user's root type size at both light and dark settings. */
+@media(max-width:900px){ .dsh-deco-stage .dsh-vine-btn {display:none;} }
+[data-dsh-main] [role="tab"] {--dsk-tab-font-size:.9375rem;--dsk-tab-line-height:1.333333;}

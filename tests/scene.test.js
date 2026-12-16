@@ -5,6 +5,9 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
+import { analysisSheets } from '../scripts/layout-lint-css.js';
+import { readCarrier } from '../scripts/layout-lint-source.js';
+import { lintClient } from '../scripts/layout-lint.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -38,10 +41,10 @@ function loadClient(dom, requestStar) {
   return () => cleanup();
 }
 
-test('version is 1.0.12 and vine and star copy match the locale files', () => {
+test('version is 1.0.13 and vine and star copy match the locale files', () => {
   const pkg = JSON.parse(read('package.json'));
   const lock = JSON.parse(read('package-lock.json'));
-  assert.equal(pkg.version, '1.0.12');
+  assert.equal(pkg.version, '1.0.13');
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[''].version, pkg.version);
   const en = JSON.parse(read('locale/en.json'));
@@ -61,34 +64,24 @@ test('version is 1.0.12 and vine and star copy match the locale files', () => {
 });
 
 test('light-mode dialogs use opaque paper without changing the transparent shell', () => {
-  // Source regression only; this does not verify browser-computed backgrounds.
-  const match = read('client.js').match(/const CSS = ("(?:\\.|[^"\\])*");/);
-  assert.ok(match, 'client contains a literal theme stylesheet');
-  const css = JSON.parse(match[1]);
-  const rule = css.match(/body:not\(\[data-ds-dark-theme\]\) :is\(\[role="dialog"\], \.dshRemoteBackdrop\)\s*\{([^}]+)\}/);
-  assert.ok(rule, 'dialog and Remote backdrop overrides are restricted to light mode');
-  assert.equal(rule[1].trim(), '--dsw-alias-bg-base: var(--dsk-surface-paper, #f6edd0) !important;');
-  const adapter = css.match(/body:not\(\[data-ds-dark-theme\]\)\s*\{([^}]+)\}/);
-  assert.ok(adapter, 'light-mode shell token adapter exists');
-  assert.match(adapter[1], /--dsw-alias-bg-base:\s*transparent !important;/);
-  assert.match(adapter[1], /--dsw-alias-bg-overlay:\s*#f6edd0 !important;/);
-  assert.match(css, /:root\s*\{[^}]*--dsk-surface-paper:\s*#f6edd0;/);
+  // Test the effective, scoped contract rather than requiring a particular spelling
+  // of :is(), selector order, or exactly one declaration in a rule.
+  const source = read('client.js');
+  assert.deepEqual(lintClient(source, {rules: ['dialog-paper', 'shell-transparent']}), []);
+  const css = analysisSheets(readCarrier(source).styles);
+  try {
+    const doc = css.fixture(false);
+    const paper = css.color(css.value(doc.querySelector('[role="dialog"]'), '--dsk-surface-paper'));
+    assert.equal(paper?.alpha, 1, 'paper is an actual, opaque theme token');
+    assert.deepEqual(css.color(css.value(doc.body, '--dsw-alias-bg-overlay')), paper,
+      'the settings overlay keeps the same paper surface');
+  } finally { css.close(); }
 });
 
 test('chat width and first-drag baseline stay owned by native controls', () => {
-  // Source regression check; real pointer drags are verified in the running app.
-  const source = read('client.js');
-  const match = source.match(/const CSS = ("(?:\\.|[^"\\])*");/);
-  assert.ok(match, 'client contains a literal theme stylesheet');
-  const css = JSON.parse(match[1]);
-  assert.doesNotMatch(css, /--dsh-chat-(?:user|content)-width\s*:/,
-    'do not shadow native inherited widths or supply a different first-drag baseline');
-  assert.doesNotMatch(source, /localStorage\.setItem\(['"]dsh\.conversation\.contentWidth/);
-  assert.match(source, /var showLeft = leftRoom >= 90/);
-  assert.match(source, /var showRight = rightRoom >= 80/);
-  assert.ok(source.includes('add(mainComposer())'));
-  assert.ok(source.includes('add(activeRightPanel)'));
-  assert.ok(source.includes('ro.observe(next[j])'));
+  // The POCKET thresholds and observer/rebinding have independent, behavioral
+  // tests in layout-geometry*.test.js. Don't lock them to one formatting or loop.
+  assert.deepEqual(lintClient(read('client.js'), {rules: ['native-width', 'native-preference', 'pet-composer']}), []);
 });
 
 test('sidebar plant, sticky bars, and hanging plant follow the scene', async () => {
@@ -296,6 +289,19 @@ function starFixture(t, lang = 'zh-CN') {
   };
 }
 
+test('star invite follows the visible card and yields to full-screen inspector, not hidden dialogs', t => {
+  const s = starFixture(t), frame = s.doc.querySelector('._frame_x');
+  const stale = s.doc.createElement('div');
+  stale.hidden = true;
+  stale.innerHTML = '<div data-composer-card></div><div role="dialog" aria-modal="true"></div>';
+  frame.prepend(stale);
+  s.mount(); s.advance(2000); assert.equal(s.note().hidden, false);
+  frame.setAttribute('data-rightbar-fullscreen', ''); s.advance(100);
+  assert.equal(s.note().hidden, true);
+  frame.removeAttribute('data-rightbar-fullscreen'); s.advance(0); s.advance(2000);
+  assert.equal(s.note().hidden, false); assert.equal(s.state(), null);
+});
+
 test('first invite appears after two seconds of stability, with no first-use timestamp', t => {
   const s = starFixture(t);
   s.mount();
@@ -478,11 +484,8 @@ test('client aborts a hung POST and immediately offers the GitHub link', async t
 });
 
 test('native right panel owns its stroke and does not clip fullscreen or floating content', () => {
-  const literal = read('client.js').match(/const CSS = ("(?:\\.|[^"\\])*");/)[1];
-  const css = JSON.parse(literal);
-  assert.match(css, /\[data-sidebar-right-panel="push"\]\[data-sidebar-right-open\]::after\s*\{[^}]*pointer-events:\s*none;[^}]*border:/);
-  assert.doesNotMatch(css, /\[data-dsh-col="rightbar"\]\s*\{/);
-  assert.doesNotMatch(css, /\[style\*="--dsh-sidebar-width"\]/);
+  // A non-painting track rule is legal; reject the extra stroke or clipping, not the selector.
+  assert.deepEqual(lintClient(read('client.js'), {rules: ['inspector-track', 'inspector-stroke', 'no-right-mirror']}), []);
 });
 
 test('pets follow the visible middle composer through push, resizing, fullscreen and returning to two columns', t => {

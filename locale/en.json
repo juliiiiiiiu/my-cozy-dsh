@@ -4,11 +4,16 @@
     "description": "Transform your DSH workspace into a cozy illustrated room with warm colors, an adjustable desk lamp, leafy plants, and playful pets."
   },
   "home": {
-    "morning": "Good morning! 🌿",
-    "afternoon": "Good afternoon! 🌿",
-    "evening": "Good evening! 🌿",
-    "welcome": "Let's start a new conversation.",
-    "detail": "Take a moment to gather your thoughts and explore new ideas."
+    "title": "Gingerbread’s ready! 🌿",
+    "detail": "May your ideas be just as sweet.",
+    "snow": "Let it snow outside",
+    "tree": "Light up the Christmas tree",
+    "dog": "Pet the Westie",
+    "gift": "Tap the gift to greet the kitten",
+    "cat": "Pet the ginger cat",
+    "oven": "Check on the gingerbread",
+    "pause": "Pause home animations",
+    "resume": "Resume home animations"
   },
   "vine": {
     "hide": "Hide hanging plant",

@@ -1,6 +1,14 @@
 # My Cozy DSH
 
-Transform your DSH workspace into a cozy, illustrated room with warm colors, a glowing desk lamp, leafy plants, and playful pets. Adjust the lighting, start a new session with a sleeping Westie, and keep a friendly orange cat by your side while you work.
+Transform your DSH workspace into a cozy, illustrated room with warm colors, a glowing desk lamp, leafy plants, and playful pets.
+
+**Room settings.** In light mode, use the small gear beside the lamp in a new or existing conversation. Both views share your scene and lighting preferences. Follow holidays uses Christmas from December 15 through January 3, local time. Choosing Classic or Christmas keeps that scene until you change it.
+
+**房间设置。** 浅色模式下，点击台灯旁的小齿轮即可切换场景、调节灯光。新会话和已有会话共用同一份设置。默认跟随节日，12 月 15 日至次年 1 月 3 日显示圣诞版，1 月 4 日回到经典版。手动选择会一直保留，不影响灯光设置。
+
+**Snowy night · new sessions.** In light mode, tap the window, Christmas tree, Westie, gift, ginger cat or oven. Use Tab and Enter or Space to play, or pause by the window. Typing “snow”, “gift” or “gingerbread” also gets a reaction after a short pause. The scene checks keywords locally, never stores drafts or sends them, and respects reduced motion. Artwork yields to the composer when space is tight.
+
+**雪夜小客人 · 新会话首页。** 浅色模式下，点窗户、圣诞树、西高地、礼盒、橘猫或烤炉，或在输入框写下「雪」「礼物」「姜饼」稍停片刻。窗边可以暂停动效。关键词只在本地匹配，场景不保存或发送输入内容。
 
 ![My Cozy DSH theme preview](cover.webp)
 
@@ -9,10 +17,15 @@ Transform your DSH workspace into a cozy, illustrated room with warm colors, a g
 ## Installation
 
 - **DSH Market:** find **My Cozy DSH**, then install or check for updates.
-- **Plugin manager:** add `github:juliiiiiiiu/my-cozy-dsh#v1.0.12`, or use `my-cozy-dsh@1.0.12` once the version is available on npm.
-- **Manual install:** download `my-cozy-dsh-1.0.12.tgz` from the [GitHub Release](https://github.com/juliiiiiiiu/my-cozy-dsh/releases/tag/v1.0.12), extract it, and add the extracted package directory as a local bundle.
+- **Plugin manager:** add `github:juliiiiiiiu/my-cozy-dsh#v1.0.13`, or use `my-cozy-dsh@1.0.13` once the version is available on npm.
+- **Manual install:** download `my-cozy-dsh-1.0.13.tgz` from the [GitHub Release](https://github.com/juliiiiiiiu/my-cozy-dsh/releases/tag/v1.0.13), extract it, and add the extracted package directory as a local bundle.
 
 Restart DeepSeek Harness after replacing an installed version if the new controls do not appear. Market catalog labels and npm mirrors may take time to refresh.
+
+## What's new in 1.0.13
+
+- **Two scenes in one plugin:** Classic and Christmas share one settings button. Play with the snowy window in a new session, then shake the snow globe in a conversation when there is room beside the composer.
+- **DSH 0.3 right inspector:** the push panel reads its width from the host's per-panel `--dsh-sidebar-right-panel-width` (older shells fall back to `--dsh-sidebar-width`), so the panel no longer collapses to a 30px edge; the tab strip, the three pane controls, the Start guide, and the files, browser and document pages now follow the same paper-card language.
 
 ## What's new in 1.0.12
 
@@ -33,7 +46,16 @@ Restart DeepSeek Harness after replacing an installed version if the new control
 
 - **Resizable conversation:** both native width handles work again. Messages and the composer resize together, and Harness remembers the selected width. The theme no longer forces a separate width or first-drag baseline.
 - **Adaptive decorations:** the dog, chair, rug, cabinet, and fishbowl follow the composer and scale with available space. The left group hides below 90px of spare space; the right group hides below 80px. Each group returns when space is available again.
-- **Lamp transparency:** open **Adjust light** to change **Transparency** from 0% to 100% for Warm, White, or Rainbow light. The setting persists after reopening. The release includes the continuous feathered light fix, with the composer excluded from the light field.
+- **Lamp transparency:** open **Room settings** to change **Transparency** from 0% to 100% for Warm, White, or Rainbow light. The setting persists after reopening. The release includes the continuous feathered light fix, with the composer excluded from the light field.
+
+## Layout maintenance (source checkout)
+
+- Run `npm run build` at the repository root to refresh both scenes in `client.js`. `npm run check:build` and the prepack check reject stale embedded content. See [scene verification](christmas/README.md) for the offline interaction checks. Build and pack only at the repository root.
+
+- [先看图卡：原问题、改后、例外](docs/layout-cards.zh-CN.html) · [打印版图册](docs/layout-cards.zh-CN.pdf)
+- [布局与适配规范：根因、最终做法、例外与检查](docs/layout-contract.zh-CN.md) · [验证记录、复跑命令与未覆盖项](docs/layout-verification.zh-CN.md)
+- `npm test` runs layout lint and the Node tests. `npm run check:layout` adds strict offline Chromium checks, including pointer drags on both native conversation-width handles in the simulated shell. The width handles flank an active transcript, not the bottom edge of the editor. The host narrows or hides them when space is exhausted.
+- Before publishing, run `npm ci` and **`npm run check:release`** from a clean commit (add `-- --webkit` on macOS with Swift). Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` if needed. This rebuilds an archive of Git HEAD, checks the packed files byte for byte and tests both scenes. Use the `.tgz` printed on success for both npm and the GitHub release. This command does not push, tag or publish. `--proposal` is a historical experiment for 1.0.12 only.
 
 ## Contents
 

@@ -1,0 +1,9 @@
+{
+  "scope":"flow", "build":"My Cozy DSH · winter header", "widths":[1120,1440,1680],
+  "journeys":[{"id":"header", "title":"新会话收起松枝、还原、切换聊天再返回", "steps":[
+    {"id":"hide","action":"click","selector":".dsh-vine-close","expect":[{"selector":".dsh-deco-vine","state":"hidden"},{"selector":".dsh-vine-show","state":"visible"},{"selector":".dsh-deco-shelf","state":"visible"}]},
+    {"id":"restore","action":"click","selector":".dsh-vine-show","expect":[{"selector":".dsh-deco-vine","state":"visible"},{"selector":".dsh-vine-close","state":"visible"}]},
+    {"id":"chat","action":"click","selector":"[data-nav=chat]","expect":[{"selector":"[data-content-phase=active]","state":"visible"},{"selector":".dsh-deco-stage[data-winter] .dsh-deco-vine","state":"visible"}]},
+    {"id":"home","action":"click","selector":"[data-nav=hero]","expect":[{"selector":"#draft","state":"visible"},{"selector":".dsh-deco-stage[data-winter] .dsh-deco-vine","state":"visible"},{"selector":".dsh-deco-stage[data-winter] .dsh-deco-shelf","state":"visible"}]}
+  ]}]
+}

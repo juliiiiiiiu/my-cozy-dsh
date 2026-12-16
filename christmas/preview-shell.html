@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>圣诞夜的邀请函 · My Cozy DSH 离线演示</title>
+<style>
+/* Synthetic host based on tests/dsh-shell.js, layout-surfaces.fixture.html and
+   layout-inspector.browser.js. Only the loaded client styles the decorations. */
+* { box-sizing: border-box }
+html, body, #root, ._frame_app { margin: 0; height: 100% }
+body { color: var(--dsw-alias-label-primary); font: .9375rem/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased }
+button[data-demo], #draft { color: inherit; font: inherit; border: none; padding: 0; background: none }
+button[data-demo] { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; min-width: 34px; gap: 7px; border-radius: var(--dsw-radius-sm) }
+button[data-demo]:enabled { cursor: pointer }
+button[data-demo]:enabled:is(:hover, [aria-expanded="true"]:not(#toggle-sidebar)) { background: var(--dsw-alias-interactive-bg-hover) }
+:focus-visible { outline: 2px solid var(--dsw-alias-link); outline-offset: 1px }
+[hidden] { display: none !important }
+.row svg { flex: none }
+.row { display: flex; align-items: center; gap: 10px }
+.end { margin-inline-start: auto }
+small { font-size: .78rem; color: var(--dsw-alias-label-tertiary) }
+._frame_app { display: grid; position: relative; grid-template-columns: var(--dsh-side) minmax(0,1fr) var(--dsh-right); grid-template-rows: minmax(0, 1fr) }
+._sidebarCol_app, ._centerCol_app, ._rightbarCol_app { min-width: 0; min-height: 0 }
+._sidebarCol_app { grid-area: 1 / 1 }
+._centerCol_app { grid-area: 1 / 2 }
+._rightbarCol_app { grid-area: 1 / 3; position: relative }
+._sideRoot_app, [data-slot="sidebar"], ._mainPanel_app, ._root_conv, ._body_conv { display: flex; flex-direction: column; min-height: 0; height: 100% }
+.side-scroll, [data-conversation-scroll], ._paneBody_app { min-height: 0; overflow: auto; flex: 1; scrollbar-width: thin }
+.side-scroll { padding: 3px 4px }
+._brand_app { display: grid; justify-content: center; margin: 34px auto 22px; font-size: 1.25rem; font-weight: 700 }
+._newSession_app { min-height: 42px; width: 100%; margin-bottom: 10px }
+._panelRow_app, ._footArea_app { padding: 8px 12px; min-height: 41px; font-weight: 500 }
+.workspaces { margin: 26px 10px 12px; font-size: .875rem; font-weight: 600; gap: 14px }
+._projectRow_app { padding: 7px 10px; margin: 5px 0; font-weight: 600 }
+._sessionRow_app, .more { padding: 7px 9px 7px 36px; margin-block: 2px; font-size: .9rem; gap: 5px }
+._sessionRow_app small { white-space: nowrap }
+.more { font-size: .8125rem; color: var(--dsw-alias-label-secondary); margin-bottom: 10px }
+._mainPanel_app { position: relative; container-type: inline-size }
+header { padding-inline: 12px; border-bottom: 1px solid var(--dsw-alias-border-l2); flex: none }
+.heading { min-height: 45px; gap: 9px }
+.heading b { font-size: 1.0625rem }
+.mode { margin-inline-start: 18px; font-size: .875rem; gap: 7px }
+.tabs { gap: 12px; margin-inline-start: -10px; min-height: 36px; width: fit-content }
+.tabs [role=tab] { padding: 0 10px 7px; align-self: stretch }
+.tabs small { padding-bottom: 7px }
+._body_conv { --dsh-chat-content-width: var(--dsh-chat-user-width, 808px); flex: 1 }
+.column { width: min(var(--dsh-chat-content-width), calc(100% - 24px)); margin-inline: auto }
+[data-chat-flow] { padding: 32px 15px 26px; font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere }
+._bubble_chat { margin-inline-start: auto; max-width: 94%; width: fit-content; background: var(--dsw-specific-bubble); padding: 10px 18px; line-height: 1.7 }
+article { margin-block-start: 23px }
+article + ._bubble_chat { margin-top: 31px }
+h2 { font-size: 1.3125rem; line-height: 1.5; margin: 16px 0 10px }
+p { margin: 0 0 12px }
+.react { color: var(--dsw-alias-label-secondary); gap: 17px; height: 25px; margin-top: 13px }
+#history { padding: 20px 16px; line-height: 2; overflow-wrap: anywhere }
+[data-composer-seat] { flex: none; padding-top: clamp(42px, calc(23vw - 295px), 85px) }
+[data-composer-card] { padding: 14px 12px 10px }
+#draft { padding-inline: 4px; margin-bottom: 10px; width: 100%; resize: none; display: block; font-size: 1rem; line-height: 1.5; min-height: 46px; max-height: min(160px, 20vh); overflow-wrap: anywhere }
+#draft::placeholder { color: var(--dsw-alias-label-tertiary); opacity: 1 }
+.tools { gap: 18px; flex-wrap: wrap; font-size: .9rem }
+.tools button { border-radius: 50%; width: 34px }
+._trigger_chat { gap: 6px }
+._primary_chat { opacity: .56 }
+._stats_chat { min-height: 30px; font-size: .75rem; justify-content: center; gap: 22px }
+._stats_chat > span { gap: 6px }
+#task { margin-bottom: 8px; padding: 6px 45px 6px 12px; border-radius: var(--dsw-radius-lg); background: var(--dsw-alias-turn-trigger-bg); font-size: .9rem }
+[data-sidebar-right-panel] { --dsh-sidebar-right-panel-width: var(--dsh-right); position: absolute; inset-block: 0; right: 0; display: flex; flex-direction: column }
+[data-sidebar-right-panel="fullscreen"] { position: fixed; inset: 0; z-index: 100; background-color: var(--dsw-alias-bg-overlay); padding: 14px }
+._tabStrip_app { padding: 6px 4px 10px }
+._tabActive_app { padding: 5px 14px }
+._paneBody_app { padding: 20px 12px; overflow-wrap: anywhere; line-height: 1.8 }
+._path_app { font-size: .875rem }
+._page_app { padding: 8px 16px; margin-top: 18px }
+#drawer { margin: 0; padding: 12px; height: 100%; max-height: 100%; width: min(280px, 95vw); border: 0; background-color: var(--dsw-alias-bg-overlay); color: inherit }
+#drawer::backdrop { background: var(--dsw-alias-bg-mask-1) }
+#drawer [data-slot=sidebar] { height: calc(100% - 34px) }
+@container (width < 970px) { .mode { display: none } }
+@container (width < 650px) {
+  .tools { gap: 10px }
+  .extra, ._stats_chat > span:nth-child(2) { display: none }
+  .column { width: calc(100% - 8px) }
+  [data-chat-flow] { padding: 20px 5px 24px; font-size: 1rem }
+  header { padding-inline: 4px }
+  .heading { gap: 4px }
+  .heading b { font-size: .9375rem }
+  .tabs { gap: 4px }
+}
+@container (width < 480px) {
+  .tools .permission { display: none }
+  .tools { font-size: .8125rem; gap: 6px }
+  ._bubble_chat { padding: 9px 13px }
+  .tabs small { position: absolute; right: 4px }
+  #draft { min-height: 3em }
+}
+@container (width < 330px) {
+  .heading b { font-size: .875rem }
+  .model .suffix { display: none }
+  ._stats_chat > span:last-child { display: none }
+  .tabs [role=tab] { padding-inline: 7px }
+}
+@media (max-height: 580px) {
+  ._stats_chat { display: none }
+  #draft { margin-bottom: 4px; min-height: 1.6em; max-height: 12vh }
+  [data-composer-card] { padding-block: 6px }
+  #task { padding-block: 1px }
+}
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="_frame_app" data-rightbar-collapsed>
+    <aside class="_sidebarCol_app" id="sidebar" aria-label="示例工作区">
+      <div data-slot="sidebar"><div class="_sideRoot_app">
+        <div class="side-scroll">
+          <div class="_brand_app"><!-- brand --></div>
+          <button class="_newSession_app" disabled><i data-icon="new"></i>新建会话</button>
+          <div class="_panelRow_app row"><i data-icon="plug"></i>插件</div>
+          <div class="_panelRow_app row"><i data-icon="clock"></i>自动化任务</div>
+          <div class="_panelRow_app row"><i data-icon="grid"></i>更多</div>
+          <div class="workspaces row">工作区<span class="end"></span><i data-icon="search"></i><i data-icon="filter"></i><i data-icon="plus"></i></div>
+          <div class="_projectRow_app row"><i data-icon="folder"></i>My-cozy-dsh<span class="end"></span><i data-icon="down"></i></div>
+          <div id="sessions"></div>
+          <div class="more row">显示更多会话<i data-icon="down"></i></div>
+          <div id="projects"></div>
+        </div>
+        <div class="_footArea_app row"><i data-icon="person"></i>账户<span class="end"></span><i data-icon="more"></i></div>
+      </div></div>
+    </aside>
+    <div class="_centerCol_app">
+      <main class="_mainPanel_app" id="main" data-view="chat">
+        <div class="_root_conv" data-phase="active">
+          <header data-window-drag="true">
+            <div class="heading row">
+              <button id="toggle-sidebar" aria-controls="sidebar" aria-label="切换侧栏" title="切换侧栏"><i data-icon="left"></i></button>
+              <b>圣诞夜的邀请函</b>
+              <span class="mode row"><i data-icon="team"></i>智能体团队</span>
+              <span class="mode row"><i data-icon="mode"></i>标准模式<i data-icon="down"></i></span>
+              <button class="end" id="toggle-dock" aria-controls="task" aria-label="切换任务卡" title="切换输入框上方的任务卡" aria-expanded="false"><i data-icon="tasks"></i></button>
+              <button id="toggle-inspector" aria-controls="inspector" aria-label="切换右侧检查器" title="切换右侧检查器" aria-expanded="false"><i data-icon="right"></i></button>
+            </div>
+            <div class="tabs row">
+              <div role="tablist" aria-label="示例会话视图" class="row">
+                <button role="tab" aria-controls="thread" aria-selected="true">对话</button>
+                <button role="tab" aria-controls="history" aria-selected="false" tabindex="-1">轨迹</button>
+              </div>
+              <small>离线演示</small>
+            </div>
+          </header>
+          <div class="_body_conv" data-conversation-content data-conversation-region="chat" data-content-phase="active">
+            <div data-conversation-scroll tabindex="0" aria-label="对话记录">
+              <div data-chat-flow id="thread" class="column" role="tabpanel" aria-label="对话">
+                <div class="_bubble_chat" data-chat-flow-kind="user" data-chat-node-key="1:user">帮我写张平安夜的邀请卡，给第一次来我家过圣诞的朋友。别太正式。</div>
+                <article data-chat-flow-kind="assistant-step" data-chat-group-part="response" data-chat-node-key="2:assistant-step" data-chat-turn="1">
+                  <p>可以从认门的小细节写起，让朋友还没进门，就知道有人在等。</p>
+                  <h2>平安夜，来我家坐坐吧</h2>
+                  <p>12 月 24 日晚上六点，沿着小路一直走，窗户上挂着金色星星的那家就是我家。</p>
+                  <p>汤在炉子上，姜饼刚出炉。你空着手来就好，给你留了壁炉旁边的位子。</p>
+                </article>
+                <div class="_bubble_chat" data-chat-flow-kind="user" data-chat-node-key="3:user">加上我们家小狗吧。每次门铃一响，它都要叼着姜饼去迎客。</div>
+                <article data-chat-flow-kind="assistant-step" data-chat-group-part="response" data-chat-node-key="4:assistant-step" data-chat-turn="2">
+                  <h2>门铃按一下就好</h2>
+                  <p>平安夜六点，来我家吃饭吧。走到小路尽头，找一找窗前那颗金色的星星。</p>
+                  <p>按一下门铃，等一小会儿。我们家最热情的那位得先跑去厨房，挑一块姜饼，再一路小跑去给你开门。</p>
+                  <p>要是它舍不得松口，也别介意。<b>我给你另外留了一整盘。</b></p>
+                </article>
+              </div>
+              <div id="history" class="column" role="tabpanel" aria-label="轨迹" hidden><h2>圣诞夜的邀请函</h2><ol><li>收到邀请卡的写作要求</li><li>完成初稿「平安夜，来我家坐坐吧」</li><li>补充小狗叼姜饼迎客的细节</li><li>完成修订「门铃按一下就好」</li></ol></div>
+            </div>
+            <div class="_composerSeat_chat column" data-composer-seat data-conversation-region="composer">
+              <div data-slot="conversation.input.dock"><div id="task" class="row" hidden>
+                <i data-icon="tasks"></i>邀请卡 · 已完成 2/2
+                <button class="end" id="close-dock" aria-label="收起任务卡" title="收起任务卡"><i data-icon="close"></i></button>
+              </div></div>
+              <div data-composer-card>
+                <textarea id="draft" rows="1" autocomplete="off" aria-label="试写消息，不会发送" placeholder="在这里试写消息，内容仅在本页显示，不会发送"></textarea>
+                <div class="tools row">
+                  <button class="_add_chat" aria-label="添加附件（演示不可用）" disabled><i data-icon="plus"></i></button>
+                  <span class="_trigger_chat permission row"><i data-icon="shield"></i>Workspace Write<i data-icon="down"></i></span>
+                  <span class="_trigger_chat model row end"><span>GPT-6.2-Astra<span class="suffix"> Max</span></span><i data-icon="down"></i></span>
+                  <span class="extra row"><i data-icon="mic"></i></span>
+                  <button disabled title="离线演示不发送消息" aria-label="发送（演示不可用）" class="_primary_chat"><i data-icon="up"></i></button>
+                </div>
+              </div>
+              <div class="_stats_chat row"><span class="row"><i data-icon="speed"></i>2 轮对话 · 4 个步骤</span><span class="row"><i data-icon="data"></i>8.2k tok · 缓存命中 92%</span><span class="row"><i data-icon="circle"></i>3%</span></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="_rightbarCol_app" data-rightbar-col>
+      <aside id="inspector" aria-label="示例文件检查器" data-sidebar-right-panel="push" hidden>
+        <div class="_tabStrip_app row">
+          <div class="_stripTabs_app"><div class="_tabActive_app row"><i data-icon="file"></i>邀请函.md</div></div>
+          <button class="end _iconButton_app" id="close-inspector" aria-label="关闭检查器" title="关闭检查器"><i data-icon="close"></i></button>
+        </div>
+        <div class="_paneBody_app"><div class="_path_app">My-cozy-dsh / 示例文件</div><div class="_page_app" id="letter"></div></div>
+      </aside>
+    </div>
+  </div>
+</div>
+<dialog id="drawer" aria-label="示例工作区"><button aria-label="关闭侧栏" id="close-sidebar"><i data-icon="close"></i></button></dialog>
+<script>
+const id = name => document.getElementById(name);
+const q = selector => document.querySelector(selector);
+for (const button of document.querySelectorAll('button')) button.dataset.demo = '';
+const paths = {
+  left:'M9 3v18 M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Z', right:'M15 3v18 M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2Z',
+  tasks:'m3 6 2 2 4-4m-6 12 2 2 4-4M12 7h9M12 17h9', down:'m6.5 9.5 5.5 5.5 5.5-5.5', next:'m9.5 6.5 5.5 5.5-5.5 5.5', close:'M5 5l14 14M19 5 5 19',
+  up:'M12 20V4m-7 7 7-7 7 7', plus:'M12 5v14M5 12h14', new:'M12 8v8m-4-4h8M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+  plug:'M14 6l4-4m0 8 4-4M8 8l8 8m-6-6-5 5a3 3 0 0 0 4 4l5-5M7 17l-5 5M11 9l3-3 4 4-3 3', clock:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 6v6l4 2',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6', filter:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  folder:'M2 7q0-3 2-3h5l2 2h8q2 0 2 2v2M2 7v11q0 2 2 2h15l3-10H6L3 20', person:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0',
+  team:'M13 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M2 20a7.5 6 0 0 1 15 0M17 4a3.5 3.5 0 0 1 0 6.5M18 14q4 1 4 6', mode:'M5 12a7 7 0 0 1 14 0M4 18h16M9.5 5a2.5 2.5 0 0 1 5 0M7 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M22 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  mic:'M8 6a4 4 0 1 1 8 0v6a4 4 0 0 1-8 0zM4 11a8 8 0 0 0 16 0M12 19v3', shield:'M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM12 9v3m0 3v.5',
+  copy:'M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2ZM16 5q0-2-2-2H5q-2 0-2 2v9q0 2 2 2', like:'M7 10l4-4 1-4q4 0 3 5l-1 3h5q3 0 2 4l-2 6H7zM3 10h4v10H3z', more:'M4 12h.1m7.9 0h.1m7.9 0h.1',
+  speed:'M4 18a10 10 0 1 1 16 0M12 13l5-5M13 14a1 1 0 1 1-2 0 1 1 0 0 1 2 0', data:'M4 6v12a8 3.5 0 0 0 16 0V6M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0M4 12a8 3.5 0 0 0 16 0', circle:'M12 3a9 9 0 1 0 9 9M12 3v9h9a9 9 0 0 0-9-9', file:'M14 3H6q-2 0-2 2v14q0 2 2 2h12q2 0 2-2V9zM14 3v6h6M8 13h8m-8 4h5',
+};
+id('letter').innerHTML = q('article:last-child').innerHTML;
+for (const article of document.querySelectorAll('article')) {
+  article.insertAdjacentHTML('beforeend', '<div class="react row" aria-hidden="true"><i data-icon="copy"></i><i data-icon="like"></i><i data-icon="dislike"></i><i data-icon="more"></i></div>');
+}
+id('sessions').innerHTML = ['圣诞夜的邀请函','窗外的落雪效果','姜饼屋图标','客厅配色调整','整理插画素材','桌面主题适配'].map((name,i) =>
+  `<div class="_sessionRow_app row ${i ? '' : '_selected_app'}"><span class="_title_app">${name}</span><small class="end">${['刚刚','12 分钟','36 分钟','1 小时','昨天','周一'][i]}</small></div>`).join('');
+id('projects').innerHTML = ['DeepSeek UI','Notes','未分组'].map(name => `<div class="_projectRow_app row"><i data-icon="folder"></i>${name}<span class="end"></span><i data-icon="next"></i></div>`).join('');
+for (const el of document.querySelectorAll('[data-icon]')) {
+  const k = el.dataset.icon;
+  const size = el.closest('._stats_chat') || k==='down' ? 15 : el.closest('button') ? 19 : 17;
+  el.outerHTML = `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==='more'?3:1.7}" stroke-linecap="round" stroke-linejoin="round"><path ${k==='dislike'?'transform="rotate(180 12 12)"':''} d="${paths[k==='dislike'?'like':k]}"/></svg>`;
+}
+const frame = q('._frame_app'), drawer = id('drawer'), sidebar = id('sidebar'), panel = id('inspector');
+const slot = q('[data-slot="sidebar"]');
+const compact = matchMedia('(max-width: 960px)'), mobile = matchMedia('(max-width: 760px)');
+let showSide = innerWidth >= 1320;
+function fitDraft() {
+  const draft = id('draft');
+  draft.style.height = 'auto';
+  draft.style.height = draft.scrollHeight + 'px';
+}
+function layout() {
+  const open = !panel.hidden, full = open && mobile.matches;
+  const side = showSide && !compact.matches && !(open && innerWidth < 1200);
+  if (side && drawer.open) drawer.close();
+  sidebar.hidden = !side;
+  frame.style.setProperty('--dsh-side', side ? '270px' : '0px');
+  frame.style.setProperty('--dsh-right', open && !full ? '340px' : '0px');
+  frame.toggleAttribute('data-rightbar-collapsed', !open);
+  panel.dataset.sidebarRightPanel = full ? 'fullscreen' : 'push';
+  panel.toggleAttribute('data-sidebar-right-open', open);
+  id('main').inert = full;
+  id('toggle-sidebar').setAttribute('aria-expanded', String(side || drawer.open));
+  id('toggle-inspector').setAttribute('aria-expanded', String(open));
+  fitDraft();
+}
+id('toggle-sidebar').onclick = () => {
+  if (compact.matches || (!panel.hidden && innerWidth < 1200)) {
+    drawer.append(slot);
+    drawer.showModal();
+  } else showSide = !showSide;
+  layout();
+};
+id('close-sidebar').onclick = () => drawer.close();
+drawer.addEventListener('close', () => { sidebar.append(slot); layout(); id('toggle-sidebar').focus(); });
+drawer.addEventListener('click', e => { if (e.target === drawer && e.clientX > drawer.getBoundingClientRect().right) drawer.close(); });
+function toggleInspector() {
+  panel.hidden = !panel.hidden;
+  layout();
+  (panel.hidden ? id('toggle-inspector') : id('close-inspector')).focus();
+}
+id('toggle-inspector').onclick = id('close-inspector').onclick = toggleInspector;
+id('toggle-dock').onclick = id('close-dock').onclick = () => {
+  id('task').hidden = !id('task').hidden;
+  id('toggle-dock').setAttribute('aria-expanded', String(!id('task').hidden));
+  if (id('task').hidden) id('toggle-dock').focus();
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !e.defaultPrevented && !drawer.open && !panel.hidden && panel.contains(e.target)) toggleInspector();
+});
+const tabs = [...document.querySelectorAll('[role=tab]')];
+for (const tab of tabs) {
+  tab.onclick = () => {
+    for (const item of tabs) {
+      const selected = tab === item;
+      item.tabIndex = selected ? 0 : -1;
+      item.setAttribute('aria-selected', String(selected));
+      id(item.getAttribute('aria-controls')).hidden = !selected;
+    }
+    id('main').dataset.view = tab === tabs[0] ? 'chat' : 'trajectory';
+    q('[data-conversation-scroll]').scrollTop = 0;
+  };
+  tab.onkeydown = e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const other = tabs.find(item => item !== tab);
+      other.focus(); other.click();
+    }
+  };
+}
+id('draft').addEventListener('input', fitDraft);
+window.addEventListener('resize', layout);
+layout();
+// Same registration/activation interface as tests/layout-surfaces.fixture.js.
+let plugin;
+window.__ModuleLoader__ = { load: entry => { plugin = entry; } };
+</script>
+<!-- client -->
+<script>
+// Suppress the unrelated star prompt in this isolated demo, not the installed app.
+const key = 'my-cozy-dsh:star-invite:v2';
+let previous;
+try {
+  previous = localStorage.getItem(key);
+  localStorage.setItem(key, JSON.stringify({ dismissals: 2 }));
+} catch { /* file:// storage can be unavailable */ }
+try {
+  plugin.factory().apply({ effect: init => {
+    const dispose = init();
+    window.addEventListener('pagehide', event => { if (!event.persisted) dispose?.(); });
+  }});
+} finally {
+  try {
+    if (previous === null) localStorage.removeItem(key);
+    else if (previous !== undefined) localStorage.setItem(key, previous);
+  } catch { /* storage blocked */ }
+}
+fitDraft();
+</script>
+</body>
+</html>

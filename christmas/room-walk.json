@@ -1,0 +1,17 @@
+{
+  "scope":"flow", "build":"My Cozy DSH · Room settings", "widths":[1120,1584],
+  "journeys":[{"id":"room","title":"切换房间场景、恢复选择、调灯与键盘关闭","steps":[
+    {"id":"open","action":"click","selector":".dsh-light-trigger","expect":[{"selector":".dsh-light-panel[data-mode=auto]","state":"visible"},{"selector":".room-choice input[value=auto]","state":"checked"}]},
+    {"id":"classic","action":"click","selector":".room-choice [data-word=classic]","expect":[{"selector":"body[data-cozy-scene=classic] .dsh-light-panel[data-mode=classic]","state":"visible"},{"selector":".dsh-deco-stage[data-winter] .dsh-deco-shelf","state":"hidden"}]},
+    {"id":"reload","action":"reload","expect":[{"selector":"body[data-cozy-scene=classic] .dsh-light-trigger","state":"visible"}]},
+    {"id":"restore","action":"click","selector":".dsh-light-trigger","expect":[{"selector":".room-choice input[value=classic]","state":"checked"}]},
+    {"id":"christmas","action":"click","selector":".room-choice [data-word=christmas]","expect":[{"selector":"body[data-cozy-scene=christmas] .dsh-light-panel[data-mode=christmas]","state":"visible"},{"selector":".dsh-deco-stage[data-winter]","state":"visible"}]},
+    {"id":"auto","action":"click","selector":".room-choice [data-word=auto]","expect":[{"selector":".dsh-light-panel[data-mode=auto]","state":"visible"}]},
+    {"id":"rainbow","action":"click","selector":"input[value=rainbow]","expect":[{"selector":".dsh-light-ui[data-mode=rainbow]","state":"visible"}]},
+    {"id":"size","action":"press","selector":"#dsh-light-range","value":"ArrowRight","expect":[{"selector":"#dsh-light-range","state":"value","value":"105"}]},
+    {"id":"opacity","action":"press","selector":"#dsh-light-transparency","value":"ArrowRight","expect":[{"selector":"#dsh-light-transparency","state":"value","value":"5"}]},
+    {"id":"off","action":"click","selector":".dsh-light-heading input","expect":[{"selector":".dsh-light-ui[data-on='0']","state":"visible"}]},
+    {"id":"on","action":"click","selector":".dsh-light-heading input","expect":[{"selector":".dsh-light-ui[data-on='1']","state":"visible"}]},
+    {"id":"close","action":"press","selector":".dsh-light-heading input","value":"Escape","expect":[{"selector":".dsh-light-panel","state":"hidden"},{"selector":".dsh-light-trigger","state":"focused"}]}
+  ]}]
+}
